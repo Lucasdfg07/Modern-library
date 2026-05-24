@@ -1,10 +1,34 @@
-<section class="rounded-lg bg-gradient-to-r from-ml-yellow-soft via-ml-yellow to-ml-yellow-soft p-8 mb-8">
-  <h1 class="text-3xl md:text-4xl font-bold text-ml-text mb-2">
-    Sua próxima leitura está aqui.
-  </h1>
-  <p class="text-ml-text/80 max-w-2xl">
+<section class="rounded-lg bg-gradient-to-r from-ml-yellow-soft via-ml-yellow to-ml-yellow-soft p-8 mb-8 shadow-sm">
+  <h1 class="text-3xl md:text-4xl font-bold text-ml-text mb-2">Sua próxima leitura está aqui.</h1>
+  <p class="text-ml-text/80 max-w-2xl text-[15px]">
     Milhares de livros nas categorias que você ama, com frete grátis e parcelamento em até 12×.
   </p>
 </section>
 
-<p class="text-ml-muted">Catálogo em construção. As próximas stories popularão esta página.</p>
+<section class="mb-10">
+  <h2 class="text-lg font-semibold text-ml-text mb-3">Navegue por categoria</h2>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    <% @categories.each do |category| %>
+      <%= link_to category_path(category.slug),
+                  class: "ml-card p-4 text-center hover:bg-blue-50/40" do %>
+        <div class="text-2xl mb-1">
+          <%= { "literatura-brasileira" => "📖", "ficcao" => "✨", "negocios" => "💼",
+                "tecnologia" => "💻", "filosofia" => "🦉", "infantil" => "🎨" }[category.slug] || "📚" %>
+        </div>
+        <div class="text-[13px] font-medium text-ml-text"><%= category.name %></div>
+      <% end %>
+    <% end %>
+  </div>
+</section>
+
+<section>
+  <div class="flex items-baseline justify-between mb-3">
+    <h2 class="text-lg font-semibold text-ml-text">Destaques</h2>
+    <%= link_to "Ver tudo", products_path, class: "text-[13px] text-ml-blue" %>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+    <% @featured.each do |product| %>
+      <%= render "shared/product_card", product: product %>
+    <% end %>
+  </div>
+</section>

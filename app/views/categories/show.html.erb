@@ -1,0 +1,23 @@
+<nav class="text-[13px] text-ml-muted mb-3">
+  <%= link_to "Início", root_path, class: "hover:underline" %>
+  <span class="mx-1">›</span>
+  <span class="text-ml-text"><%= @category.name %></span>
+</nav>
+
+<header class="mb-6">
+  <h1 class="text-2xl font-semibold text-ml-text"><%= @category.name %></h1>
+  <% if @category.description.present? %>
+    <p class="text-ml-muted mt-1"><%= @category.description %></p>
+  <% end %>
+  <p class="text-[13px] text-ml-muted mt-2"><%= pluralize(@products.size, "resultado") %></p>
+</header>
+
+<% if @products.any? %>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+    <% @products.each do |product| %>
+      <%= render "shared/product_card", product: product %>
+    <% end %>
+  </div>
+<% else %>
+  <p class="text-ml-muted">Nenhum produto nesta categoria ainda.</p>
+<% end %>

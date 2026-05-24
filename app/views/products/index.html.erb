@@ -1,0 +1,24 @@
+<nav class="text-[13px] text-ml-muted mb-3">
+  <%= link_to "Início", root_path, class: "hover:underline" %>
+  <span class="mx-1">›</span>
+  <span class="text-ml-text"><%= @query.present? ? "Busca: \"#{@query}\"" : "Todos os produtos" %></span>
+</nav>
+
+<header class="mb-6">
+  <h1 class="text-2xl font-semibold text-ml-text">
+    <%= @query.present? ? "Resultados para \"#{@query}\"" : "Todos os produtos" %>
+  </h1>
+  <p class="text-[13px] text-ml-muted mt-1"><%= pluralize(@products.size, "resultado") %></p>
+</header>
+
+<% if @products.any? %>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+    <% @products.each do |product| %>
+      <%= render "shared/product_card", product: product %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="ml-card p-8 text-center">
+    <p class="text-ml-muted">Nenhum produto encontrado<%= @query.present? ? " para \"#{@query}\"" : "" %>.</p>
+  </div>
+<% end %>

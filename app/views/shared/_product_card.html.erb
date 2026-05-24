@@ -1,0 +1,44 @@
+<%# locals: (product:) -%>
+<article class="ml-card overflow-hidden flex flex-col h-full">
+  <%= link_to product_path(product.slug), class: "block aspect-[3/4] bg-ml-bg flex items-center justify-center overflow-hidden" do %>
+    <% if product.cover_url.present? %>
+      <img src="<%= product.cover_url %>" alt="<%= product.title %>"
+           class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-200"
+           loading="lazy"
+           onerror="this.onerror=null;this.src='https://via.placeholder.com/240x360?text=<%= ERB::Util.url_encode(product.title) %>'" />
+    <% else %>
+      <div class="text-ml-muted text-xs p-4 text-center"><%= product.title %></div>
+    <% end %>
+  <% end %>
+
+  <div class="p-3 flex-1 flex flex-col">
+    <h3 class="ml-line-clamp-2 text-[14px] leading-tight text-ml-text mb-1 min-h-[36px]">
+      <%= link_to product.title, product_path(product.slug), class: "hover:text-ml-blue" %>
+    </h3>
+    <p class="text-[12px] text-ml-muted mb-2">por <%= product.author %></p>
+
+    <div class="mt-auto">
+      <% if product.original_price_cents.present? && product.discount_pct.to_i > 0 %>
+        <div class="text-[12px] text-ml-muted line-through"><%= format_price(product.original_price_cents) %></div>
+      <% end %>
+      <div class="flex items-baseline gap-2">
+        <span class="text-[20px] font-semibold text-ml-text"><%= format_price(product.price_cents) %></span>
+        <% if product.discount_pct.to_i > 0 %>
+          <span class="text-[12px] font-semibold text-ml-green"><%= product.discount_pct %>% OFF</span>
+        <% end %>
+      </div>
+      <div class="text-[12px] text-ml-green mt-1"><%= installment_text(product.price_cents, product.installments) %></div>
+
+      <% if product.free_shipping? %>
+        <div class="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-ml-green">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M3 4h13v11h2.18A3 3 0 0021 12V8h-3V6h4a1 1 0 011 1v5a5 5 0 01-5 5h-1a3 3 0 11-6 0H9a3 3 0 11-6 0V4zm9 13a1 1 0 102 0 1 1 0 00-2 0zM6 17a1 1 0 102 0 1 1 0 00-2 0z"/></svg>
+          Frete grátis
+        </div>
+      <% end %>
+
+      <% if product.try(:reviews_count).to_i.positive? %>
+        <div class="mt-2"><%= render_stars(product.try(:average_rating), with_count: product.reviews_count) %></div>
+      <% end %>
+    </div>
+  </div>
+</article>
