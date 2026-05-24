@@ -7,7 +7,6 @@ module ApplicationHelper
   end
 
   def cart_count
-    return 0 unless defined?(current_cart) && current_cart
     current_cart.total_items
   rescue StandardError
     0

@@ -10,7 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_24_141531) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_24_141702) do
+  create_table "carts", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "session_token", null: false
+    t.datetime "updated_at", null: false
+    t.index ["session_token"], name: "index_carts_on_session_token", unique: true
+  end
+
   create_table "categories", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"
@@ -29,6 +36,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_24_141531) do
     t.integer "product_id", null: false
     t.datetime "updated_at", null: false
     t.index ["product_id"], name: "index_comments_on_product_id"
+  end
+
+  create_table "line_items", force: :cascade do |t|
+    t.integer "cart_id", null: false
+    t.datetime "created_at", null: false
+    t.integer "product_id", null: false
+    t.integer "quantity", default: 1, null: false
+    t.datetime "updated_at", null: false
+    t.index ["cart_id", "product_id"], name: "index_line_items_on_cart_id_and_product_id", unique: true
+    t.index ["cart_id"], name: "index_line_items_on_cart_id"
+    t.index ["product_id"], name: "index_line_items_on_product_id"
   end
 
   create_table "products", force: :cascade do |t|
@@ -64,6 +82,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_24_141531) do
   end
 
   add_foreign_key "comments", "products"
+  add_foreign_key "line_items", "carts"
+  add_foreign_key "line_items", "products"
   add_foreign_key "products", "categories"
   add_foreign_key "reviews", "products"
 end

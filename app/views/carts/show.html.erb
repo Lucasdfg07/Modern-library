@@ -1,0 +1,94 @@
+<nav class="text-[13px] text-ml-muted mb-3">
+  <%= link_to "Início", root_path, class: "hover:underline" %>
+  <span class="mx-1">›</span>
+  <span class="text-ml-text">Carrinho</span>
+</nav>
+
+<h1 class="text-2xl font-semibold text-ml-text mb-6">Seu carrinho</h1>
+
+<% if @line_items.any? %>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <%# Lista de itens %>
+    <div class="lg:col-span-2 space-y-3">
+      <% @line_items.each do |item| %>
+        <article class="ml-card p-4 flex gap-4">
+          <%= link_to product_path(item.product.slug), class: "w-24 h-32 bg-ml-bg/40 rounded-md flex items-center justify-center overflow-hidden shrink-0" do %>
+            <% if item.product.cover_url.present? %>
+              <img src="<%= item.product.cover_url %>" alt="<%= item.product.title %>" class="max-h-full max-w-full object-contain"
+                   onerror="this.onerror=null;this.src='https://via.placeholder.com/96x128?text=<%= ERB::Util.url_encode(item.product.title) %>'" />
+            <% end %>
+          <% end %>
+
+          <div class="flex-1 min-w-0">
+            <h2 class="text-[15px] font-medium text-ml-text mb-1 truncate">
+              <%= link_to item.product.title, product_path(item.product.slug), class: "hover:text-ml-blue" %>
+            </h2>
+            <p class="text-[12px] text-ml-muted mb-2">por <%= item.product.author %></p>
+            <% if item.product.free_shipping? %>
+              <span class="ml-badge-green">Frete grátis</span>
+            <% end %>
+          </div>
+
+          <div class="flex flex-col items-end justify-between text-right">
+            <div>
+              <div class="text-[16px] font-semibold text-ml-text"><%= format_price(item.subtotal_cents) %></div>
+              <div class="text-[12px] text-ml-muted"><%= format_price(item.product.price_cents) %> cada</div>
+            </div>
+
+            <div class="flex items-center gap-2 mt-2">
+              <%= form_with url: update_item_cart_path(line_item_id: item.id), method: :patch, local: true, class: "flex items-center" do %>
+                <%= select_tag :quantity,
+                      options_for_select((1..[item.product.stock, 10].min).to_a, item.quantity),
+                      onchange: "this.form.submit()",
+                      class: "border border-ml-border rounded-md px-2 py-1 text-[13px] bg-white" %>
+              <% end %>
+
+              <%= button_to remove_item_cart_path(line_item_id: item.id),
+                            method: :delete,
+                            class: "text-[12px] text-ml-blue hover:underline",
+                            form: { class: "inline" } do %>
+                Remover
+              <% end %>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+
+    <%# Resumo %>
+    <aside class="lg:col-span-1">
+      <div class="ml-card p-5 sticky top-4">
+        <h3 class="text-[15px] font-semibold text-ml-text mb-3">Resumo da compra</h3>
+        <dl class="space-y-1 text-[14px] mb-4">
+          <div class="flex justify-between">
+            <dt class="text-ml-text/80">Produtos (<%= @cart.total_items %>)</dt>
+            <dd class="text-ml-text"><%= format_price(@cart.subtotal_cents) %></dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-ml-text/80">Frete</dt>
+            <dd class="text-ml-green font-semibold">Grátis</dd>
+          </div>
+          <div class="border-t border-ml-border pt-2 flex justify-between text-[18px] font-semibold">
+            <dt>Total</dt>
+            <dd><%= format_price(@cart.subtotal_cents) %></dd>
+          </div>
+        </dl>
+
+        <button disabled class="ml-btn-primary w-full opacity-60 cursor-not-allowed" title="Disponível em breve">
+          Finalizar compra
+        </button>
+        <%= link_to "Continuar comprando", root_path, class: "ml-btn-secondary w-full mt-2" %>
+      </div>
+    </aside>
+  </div>
+<% else %>
+  <div class="ml-card p-10 text-center">
+    <svg class="mx-auto w-16 h-16 text-ml-muted mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 7m12-7l2 7"/>
+    </svg>
+    <h2 class="text-lg font-semibold text-ml-text mb-1">Seu carrinho está vazio</h2>
+    <p class="text-ml-muted mb-4">Que tal explorar nossos destaques?</p>
+    <%= link_to "Ver produtos", root_path, class: "ml-btn-primary" %>
+  </div>
+<% end %>
