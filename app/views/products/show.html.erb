@@ -137,9 +137,34 @@
     </div>
   </section>
 
-  <%# Perguntas (placeholder até Story 1.6) %>
-  <section class="border-t border-ml-border mt-8 pt-6">
-    <h2 class="text-lg font-semibold text-ml-text mb-3">Perguntas e respostas</h2>
-    <p class="text-[14px] text-ml-muted">Nenhuma pergunta ainda.</p>
+  <%# Perguntas %>
+  <section id="perguntas" class="border-t border-ml-border mt-8 pt-6">
+    <h2 class="text-lg font-semibold text-ml-text mb-4">Perguntas e respostas</h2>
+
+    <% comments = @product.comments.recent.limit(20) %>
+    <% if comments.any? %>
+      <div class="space-y-3 mb-6">
+        <% comments.each do |comment| %>
+          <details class="border border-ml-border rounded-md bg-white">
+            <summary class="cursor-pointer px-4 py-3 text-[14px] text-ml-text/90 flex items-start gap-2">
+              <svg class="w-4 h-4 mt-0.5 text-ml-muted shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm.13 15.5h-2v-2h2v2zm2.13-5.83c-.55.41-.94.71-1.13.91-.19.2-.28.43-.28.7v.55h-2v-.66c0-.43.07-.81.21-1.13.14-.32.4-.66.79-1.02.55-.5.92-.86 1.1-1.07.18-.21.27-.45.27-.73 0-.42-.15-.76-.45-1-.3-.25-.7-.37-1.21-.37-.5 0-.91.14-1.22.42-.31.28-.46.66-.46 1.13H9.16c0-1.04.34-1.85 1.03-2.43.69-.58 1.65-.87 2.88-.87 1.16 0 2.07.27 2.74.82.67.55 1 1.3 1 2.27 0 .49-.12.92-.36 1.29-.24.37-.65.78-1.22 1.22z"/></svg>
+              <span class="flex-1"><%= comment.body.truncate(120) %></span>
+              <span class="text-[12px] text-ml-muted">— <%= comment.nickname %></span>
+            </summary>
+            <div class="px-4 pb-4 pt-2 text-[14px] text-ml-text/90 whitespace-pre-line">
+              <%= comment.body %>
+              <p class="text-[12px] text-ml-muted mt-2">Em <%= comment.created_at.strftime("%d/%m/%Y") %></p>
+            </div>
+          </details>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-[14px] text-ml-muted mb-6">Nenhuma pergunta ainda. Seja o primeiro a perguntar!</p>
+    <% end %>
+
+    <div class="border-t border-ml-border pt-4 max-w-2xl">
+      <h3 class="text-[15px] font-semibold text-ml-text mb-3">Pergunte ao vendedor</h3>
+      <%= render "comments/form", product: @product %>
+    </div>
   </section>
 </div>

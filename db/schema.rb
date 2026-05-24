@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_24_141206) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_24_141531) do
   create_table "categories", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"
@@ -20,6 +20,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_24_141206) do
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_categories_on_name", unique: true
     t.index ["slug"], name: "index_categories_on_slug", unique: true
+  end
+
+  create_table "comments", force: :cascade do |t|
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.string "nickname", null: false
+    t.integer "product_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_comments_on_product_id"
   end
 
   create_table "products", force: :cascade do |t|
@@ -54,6 +63,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_24_141206) do
     t.index ["product_id"], name: "index_reviews_on_product_id"
   end
 
+  add_foreign_key "comments", "products"
   add_foreign_key "products", "categories"
   add_foreign_key "reviews", "products"
 end

@@ -171,6 +171,26 @@ end
 
 puts "Seeded #{Category.count} categories and #{Product.count} products."
 
+if defined?(Comment)
+  puts "Seeding comments..."
+  COMMENT_TEMPLATES = [
+    { body: "Esse livro vem com algum brinde? Tenho a edição antiga e queria saber se vale a pena substituir." },
+    { body: "Vocês entregam para o interior do Ceará? Em quantos dias chega aqui?" },
+    { body: "Esse exemplar tem capa dura ou brochura? A foto não deixa claro." },
+    { body: "A tradução é da Companhia das Letras? Estou procurando uma edição específica." },
+    { body: "Tem desconto se comprar 2 unidades? Quero presentear." }
+  ].freeze
+  NICKNAMES_COMMENTS = %w[Ricardo Sofia Henrique Vitor Larissa Patrícia Felipe André].freeze
+
+  Product.find_each do |product|
+    next if product.comments.size >= 2
+    COMMENT_TEMPLATES.sample(2).each do |tpl|
+      product.comments.create!(nickname: NICKNAMES_COMMENTS.sample, body: tpl[:body])
+    end
+  end
+  puts "Comments: #{Comment.count}"
+end
+
 if defined?(Review)
   puts "Seeding reviews..."
   REVIEW_TEMPLATES = [

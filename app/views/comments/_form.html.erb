@@ -1,0 +1,12 @@
+<%# locals: (product:) -%>
+<%= form_with url: product_comments_path(product.slug), method: :post, scope: :comment, local: true, class: "space-y-3" do |f| %>
+  <div>
+    <label class="block text-[13px] text-ml-text/80 mb-1">Seu nome</label>
+    <%= f.text_field :nickname, maxlength: 40, required: true, class: "w-full border border-ml-border rounded-md px-3 py-2 bg-white" %>
+  </div>
+  <div>
+    <label class="block text-[13px] text-ml-text/80 mb-1">Sua pergunta ou comentário</label>
+    <%= f.text_area :body, rows: 3, maxlength: 600, required: true, placeholder: "Escreva sua pergunta...", class: "w-full border border-ml-border rounded-md px-3 py-2 bg-white" %>
+  </div>
+  <button type="submit" class="ml-btn-secondary">Enviar pergunta</button>
+<% end %>
