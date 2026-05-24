@@ -19,9 +19,7 @@ CATEGORIES = [
 ].freeze
 
 CATEGORIES.each do |attrs|
-  Category.find_or_create_by!(slug: attrs[:slug]) do |c|
-    c.assign_attributes(attrs)
-  end
+  Category.find_or_create_by!(slug: attrs[:slug]) { |c| c.assign_attributes(attrs) }
 end
 
 cat = ->(slug) { Category.find_by!(slug: slug) }
@@ -172,3 +170,31 @@ PRODUCTS.each do |attrs|
 end
 
 puts "Seeded #{Category.count} categories and #{Product.count} products."
+
+if defined?(Review)
+  puts "Seeding reviews..."
+  REVIEW_TEMPLATES = [
+    { rating: 5, title: "Adorei do começo ao fim", body: "Leitura envolvente, recomendo demais para quem busca uma boa história." },
+    { rating: 5, title: "Vale cada centavo", body: "Edição linda, chegou em perfeito estado e a leitura é deliciosa." },
+    { rating: 4, title: "Muito bom",            body: "Gostei bastante; apenas algumas partes ficaram arrastadas, no geral excelente." },
+    { rating: 4, title: "Boa surpresa",         body: "Comprei sem expectativa e foi melhor do que imaginava. Indico!" },
+    { rating: 3, title: "Esperava mais",        body: "Bom livro mas alguns capítulos ficaram repetitivos para mim." },
+    { rating: 5, title: "Já é um clássico aqui em casa", body: "Estou lendo pela segunda vez e descobrindo coisas novas." },
+    { rating: 4, title: "Edição de qualidade",  body: "O acabamento é caprichado e a tradução flui bem." }
+  ].freeze
+  NICKNAMES = %w[Lucas Marina Joana Pedro Ana Rafael Beatriz Carla Tiago Henrique].freeze
+
+  Product.find_each do |product|
+    next if product.reviews_count >= 3
+    sample = REVIEW_TEMPLATES.sample(3)
+    sample.each_with_index do |tpl, i|
+      product.reviews.create!(
+        nickname: NICKNAMES.sample,
+        rating:   tpl[:rating],
+        title:    tpl[:title],
+        body:     tpl[:body]
+      )
+    end
+  end
+  puts "Reviews: #{Review.count}"
+end

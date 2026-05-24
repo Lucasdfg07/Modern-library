@@ -1,0 +1,22 @@
+<%# locals: (product:) -%>
+<%= form_with url: product_reviews_path(product.slug), method: :post, scope: :review, local: true, class: "space-y-3" do |f| %>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div>
+      <label class="block text-[13px] text-ml-text/80 mb-1">Seu nome</label>
+      <%= f.text_field :nickname, maxlength: 40, required: true, class: "w-full border border-ml-border rounded-md px-3 py-2 bg-white" %>
+    </div>
+    <div>
+      <label class="block text-[13px] text-ml-text/80 mb-1">Nota</label>
+      <%= f.select :rating, [["★★★★★ — Excelente", 5], ["★★★★ — Muito bom", 4], ["★★★ — Bom", 3], ["★★ — Regular", 2], ["★ — Ruim", 1]], { prompt: "Selecione" }, required: true, class: "w-full border border-ml-border rounded-md px-3 py-2 bg-white" %>
+    </div>
+  </div>
+  <div>
+    <label class="block text-[13px] text-ml-text/80 mb-1">Título (opcional)</label>
+    <%= f.text_field :title, maxlength: 80, class: "w-full border border-ml-border rounded-md px-3 py-2 bg-white" %>
+  </div>
+  <div>
+    <label class="block text-[13px] text-ml-text/80 mb-1">Sua avaliação</label>
+    <%= f.text_area :body, rows: 3, maxlength: 1000, required: true, class: "w-full border border-ml-border rounded-md px-3 py-2 bg-white" %>
+  </div>
+  <button type="submit" class="ml-btn-primary">Enviar avaliação</button>
+<% end %>
