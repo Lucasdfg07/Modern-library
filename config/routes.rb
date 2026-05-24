@@ -6,4 +6,10 @@ Rails.application.routes.draw do
   resources :categories, only: %i[index show], param: :slug
   get  "search", to: "products#index", as: :search
   resources :products, only: %i[index show], param: :slug
+
+  resource :cart, only: %i[show] do
+    post   "items",               to: "carts#add_item",    as: :add_item
+    patch  "items/:line_item_id", to: "carts#update_item", as: :update_item
+    delete "items/:line_item_id", to: "carts#remove_item", as: :remove_item
+  end
 end
