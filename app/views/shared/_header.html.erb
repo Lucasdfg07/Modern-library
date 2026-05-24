@@ -1,0 +1,61 @@
+<header class="bg-ml-yellow">
+  <div class="ml-container py-3 flex items-center gap-6">
+    <%= link_to root_path, class: "shrink-0 flex items-center gap-2" do %>
+      <span class="text-2xl font-extrabold tracking-tight text-ml-text">
+        Modern<span class="text-ml-blue">Library</span>
+      </span>
+    <% end %>
+
+    <%= form_with url: search_path_if_available, method: :get, local: true, class: "flex-1 max-w-3xl" do %>
+      <div class="flex items-center bg-white rounded-md shadow-sm overflow-hidden">
+        <input type="text" name="q" value="<%= params[:q] %>"
+               placeholder="Buscar produtos, marcas e muito mais..."
+               class="flex-1 px-4 py-2.5 text-[15px] outline-none placeholder-ml-muted" />
+        <button type="submit" aria-label="Buscar"
+                class="px-4 py-2.5 text-ml-muted hover:text-ml-text">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+          </svg>
+        </button>
+      </div>
+    <% end %>
+
+    <nav class="hidden md:flex items-center gap-5 text-[13px]">
+      <span class="text-ml-text">Olá, visitante</span>
+      <% if cart_path_if_available %>
+        <%= link_to cart_path_if_available, class: "relative inline-flex items-center gap-1 text-ml-text font-medium hover:underline" do %>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 7m12-7l2 7M9 21h.01M17 21h.01"/>
+          </svg>
+          <span>Carrinho</span>
+          <% if (count = cart_count) && count.positive? %>
+            <span class="absolute -top-2 -right-3 bg-ml-blue text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center">
+              <%= count %>
+            </span>
+          <% end %>
+        <% end %>
+      <% else %>
+        <span class="inline-flex items-center gap-1 text-ml-text/70 font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 7m12-7l2 7M9 21h.01M17 21h.01"/>
+          </svg>
+          Carrinho
+        </span>
+      <% end %>
+    </nav>
+  </div>
+
+  <% if defined?(@categories_nav) && @categories_nav.present? %>
+    <div class="bg-ml-yellow-soft border-t border-yellow-300/60">
+      <div class="ml-container py-2 flex items-center gap-5 overflow-x-auto text-[13px]">
+        <% @categories_nav.each do |category| %>
+          <%= link_to category.name, category_path(category.slug),
+                      class: "whitespace-nowrap text-ml-text hover:underline" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</header>

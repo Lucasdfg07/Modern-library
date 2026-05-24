@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ml-yellow: #FFE600;
+  --color-ml-yellow-soft: #FFF159;
+  --color-ml-blue: #3483FA;
+  --color-ml-blue-dark: #2968c8;
+  --color-ml-text: #333333;
+  --color-ml-muted: #999999;
+  --color-ml-bg: #EBEBEB;
+  --color-ml-green: #00A650;
+  --color-ml-red: #F23D4F;
+  --color-ml-border: #E6E6E6;
+
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.08);
+  --shadow-card-hover: 0 4px 12px 0 rgb(0 0 0 / 0.12);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ml-text);
+    background-color: var(--color-ml-bg);
+  }
+
+  body {
+    @apply text-[14px] leading-snug;
+  }
+}
+
+@layer components {
+  .ml-container {
+    @apply mx-auto max-w-7xl px-4;
+  }
+
+  .ml-card {
+    @apply bg-white rounded-md transition-shadow duration-200;
+    box-shadow: var(--shadow-card);
+  }
+
+  .ml-card:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .ml-btn-primary {
+    @apply inline-flex items-center justify-center bg-ml-blue text-white font-semibold rounded-md px-5 py-3 hover:bg-ml-blue-dark transition;
+  }
+
+  .ml-btn-secondary {
+    @apply inline-flex items-center justify-center bg-blue-50 text-ml-blue font-semibold rounded-md px-5 py-3 hover:bg-blue-100 transition;
+  }
+
+  .ml-btn-yellow {
+    @apply inline-flex items-center justify-center bg-ml-yellow text-ml-text font-semibold rounded-md px-5 py-3 hover:bg-yellow-300 transition;
+  }
+
+  .ml-badge-green {
+    @apply inline-block text-xs font-semibold text-ml-green;
+  }
+
+  .ml-line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
